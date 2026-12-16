@@ -120,7 +120,7 @@ canvas#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 
 
 
-  <button class="boton">Guardar mi tarjeta</button>
+  <button class="boton" id="guardar">Guardar mi tarjeta</button>
   <div class="credito">Música: “Jingle Bells”, Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
   <canvas id="nieve"></canvas>
 </div>
@@ -157,6 +157,56 @@ for(let i=0;i<110;i++)cop.push({x:Math.random(),y:Math.random(),r:1+Math.random(
   for(const c of cop){c.y+=c.v;if(c.y>1.02){c.y=-.02;c.x=Math.random()}
     const x=(c.x+Math.sin(t/1400+c.o)*.015)*W;cx.beginPath();cx.arc(x,c.y*H,c.r*devicePixelRatio,0,7);cx.fill()}
   requestAnimationFrame(anima)})(0);
+
+// ===== Guardar mi tarjeta: arma una imagen JPG 1080x1920 con la tarjeta =====
+const cargarImg=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src});
+function lineas(cx,texto,ancho){const pal=texto.split(' '),out=[];let l='';
+  for(const p of pal){const t=l?l+' '+p:p;if(cx.measureText(t).width>ancho&&l){out.push(l);l=p}else l=t}
+  if(l)out.push(l);return out}
+async function crearImagen(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  await Promise.all(['140px "Great Vibes"','130px "Mrs Saint Delafield"','600 42px Lora','36px Lora'].map(f=>document.fonts.load(f)));
+  const fondo=await cargarImg('fondo.webp');
+  const esc=Math.max(W/fondo.width,H/fondo.height);x.drawImage(fondo,(W-fondo.width*esc)/2,H-fondo.height*esc,fondo.width*esc,fondo.height*esc);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  const sombra=(col,b)=>{x.shadowColor=col;x.shadowBlur=b;x.shadowOffsetY=b?3:0};
+  // título
+  sombra('rgba(60,15,25,.55)',18);x.fillStyle='#ffd98a';x.font='130px "Great Vibes"';x.fillText('¡Feliz Navidad!',W/2,175);
+  let y=215;
+  // retrato del destinatario (si lo hay)
+  const ret=document.querySelector('#tio img');
+  if(ret){const im=await cargarImg(ret.getAttribute('src'));const h=410,w=im.width*h/im.height;sombra('rgba(40,10,20,.45)',24);x.drawImage(im,(W-w)/2,y,w,h);y+=h+70}
+  else y+=120;
+  // para / nombre
+  const q=s=>document.querySelector(s).textContent.trim();
+  sombra('rgba(60,15,25,.6)',8);x.fillStyle='#ffd98a';x.font='600 36px Lora';
+  if('letterSpacing' in x)x.letterSpacing='10px';x.fillText(q('.para').toUpperCase(),W/2,y);if('letterSpacing' in x)x.letterSpacing='0px';
+  y+=120;sombra('rgba(60,15,25,.55)',14);x.fillStyle='#fff';x.font='130px "Great Vibes"';x.fillText(q('.nombre'),W/2,y);
+  // mensaje
+  y+=75;x.font='600 42px Lora';x.fillStyle='#fff6ea';sombra('rgba(60,15,25,.75)',12);
+  for(const l of lineas(x,q('.msg'),920)){x.fillText(l,W/2,y);y+=60}
+  // firma
+  y+=14;sombra('rgba(255,236,210,1)',16);x.fillStyle='#6e1a2a';x.font='600 38px Lora';x.fillText(q('.firma .pre'),W/2,y);x.fillText(q('.firma .pre'),W/2,y);
+  y+=110;x.font='120px "Mrs Saint Delafield"';x.fillText(q('.firma .nom'),W/2,y);x.fillText(q('.firma .nom'),W/2,y);
+  // papá saludando, abajo al centro
+  const papa=await cargarImg('papa-saluda.webp');const ph=Math.min(620,H-y-110),pw=papa.width*ph/papa.height;
+  sombra('rgba(60,10,25,.3)',20);x.drawImage(papa,(W-pw)/2,H-ph-34,pw,ph);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+}
+document.getElementById('guardar').addEventListener('click',async e=>{
+  const b=e.currentTarget,txt=b.textContent;b.textContent='Preparando…';b.disabled=true;
+  try{
+    const blob=await crearImagen();
+    const nombre='tarjeta-navidad-'+document.querySelector('.nombre').textContent.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')+'.jpg';
+    const file=new File([blob],nombre,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+      await navigator.share({files:[file],title:'¡Feliz Navidad!'}).catch(()=>{});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    }
+  }catch(err){console.error(err);alert('No se pudo crear la imagen. Intenta de nuevo.')}
+  b.textContent=txt;b.disabled=false;
+});
 </script>
 </body>
 </html>
