@@ -8,7 +8,7 @@
 <meta property="og:title" content="¡Feliz Navidad! Una tarjeta especial para ti">
 <meta property="og:description" content="De parte de Álvaro D. y Luz P. Toca para abrirla.">
 <meta property="og:url" content="https://dima0830.github.io/navidad2026/">
-<meta property="og:image" content="https://dima0830.github.io/navidad2026/vista-previa-2.jpg">
+<meta property="og:image" content="https://dima0830.github.io/navidad2026/vista-previa-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ canvas#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
   </div>
 
   <div class="papa" id="papa">
-    <video id="papaVideo" src="papas-saluda.webm" autoplay muted loop playsinline aria-label="Álvaro y Luz saludando"></video>
+    <video id="papaVideo" src="papas-saluda-2.webm" autoplay muted loop playsinline aria-label="Álvaro y Luz saludando"></video>
   </div>
 
 
@@ -141,7 +141,7 @@ if(location.hash==="#santa")addEventListener("load",()=>setTimeout(()=>document.
 if(location.hash==="#fin")addEventListener("load",()=>setTimeout(()=>document.getAnimations().forEach(a=>{try{a.currentTime=8500}catch(e){}}),300));
 // iPhone/Safari no muestra el video con fondo transparente: usar la imagen
 if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/iPhone|iPad/.test(navigator.userAgent)){
-  document.getElementById('papa').innerHTML='<img src="papas-saluda.webp" alt="Álvaro y Luz saludando">';
+  document.getElementById('papa').innerHTML='<img src="papas-saluda-2.webp" alt="Álvaro y Luz saludando">';
   document.querySelector('.santa').innerHTML='<img src="trineo.webp" alt="Santa en su trineo">';
 }
 // estrellas
@@ -189,7 +189,7 @@ async function crearImagen(){
   y+=14;sombra('rgba(255,236,210,1)',16);x.fillStyle='#6e1a2a';x.font='600 44px Lora';x.fillText(q('.firma .pre'),W/2,y);x.fillText(q('.firma .pre'),W/2,y);
   y+=110;x.font='120px "Mrs Saint Delafield"';x.fillText(q('.firma .nom'),W/2,y);x.fillText(q('.firma .nom'),W/2,y);
   // papá saludando, abajo al centro
-  const papa=await cargarImg('papas-saluda.webp');const ph=Math.min(620,H-y-110),pw=papa.width*ph/papa.height;
+  const papa=await cargarImg('papas-saluda-2.webp');const ph=Math.min(620,H-y-110),pw=papa.width*ph/papa.height;
   sombra('rgba(60,10,25,.3)',20);x.drawImage(papa,(W-pw)/2,H-ph-34,pw,ph);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
 }
