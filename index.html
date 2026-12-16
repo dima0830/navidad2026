@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Una tarjeta de Navidad de parte de Álvaro Díaz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Feliz Navidad! Una tarjeta especial para ti">
+<meta property="og:description" content="De parte de Álvaro Díaz. Toca para abrirla.">
+<meta property="og:url" content="https://dima0830.github.io/navidad2026/">
+<meta property="og:image" content="https://dima0830.github.io/navidad2026/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a1526">
+<title>Feliz Navidad · Álvaro Díaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1a0a12}
+.escena{position:relative;width:100%;max-width:430px;height:100svh;min-height:720px;margin:0 auto;overflow:hidden;
+  background:#4a1526 url(fondo.webp) center bottom/cover no-repeat;font-family:Lora,serif;color:#fff4e2;text-align:center}
+canvas#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+
+/* estrellas y luna */
+.estrella{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:titila 3s infinite ease-in-out}
+@keyframes titila{50%{opacity:.2}}
+
+/* Santa */
+.santa video,.santa img{width:100%;height:auto;display:block}
+.santa{position:absolute;top:9%;left:0;width:230px;z-index:3;animation:vuela 11s ease-in-out 1s infinite;translate:0 0;transform:translate(-260px,70px);offset-rotate:0deg}
+@keyframes vuela{
+  0%{transform:translate(-260px,70px) rotate(-3deg)}
+  60%{transform:translate(440px,-30px) rotate(-6deg)}
+  100%{transform:translate(440px,-30px) rotate(-6deg)}}
+
+/* parte de arriba: se reparte sola según el alto del celular */
+.arriba{position:absolute;top:2%;left:0;right:0;bottom:34%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:4;pointer-events:none}
+/* textos */
+.titulo{position:relative;flex:none;font:52px 'Great Vibes',cursive;color:#ffd98a;text-shadow:0 2px 18px rgba(255,190,90,.45);z-index:4;
+  opacity:0;animation:aparece 1.2s .3s forwards}
+.texto{position:relative;flex:none;z-index:4;padding:0 26px}
+.para{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ffd98a;opacity:0;animation:aparece 1s 1.4s forwards}
+.nombre{font:58px/1.35 'Great Vibes',cursive;color:#fff;margin:-6px 0 2px;padding:0 12px;opacity:0;animation:aparece 1.2s 1.8s forwards;
+  background:linear-gradient(100deg,#fff 40%,#ffe3a3 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nombre{filter:drop-shadow(0 2px 6px rgba(60,15,25,.5))}
+.nombre.brilla{animation:aparece 1.2s 1.8s forwards,brillo 4s 3s infinite}
+@keyframes brillo{from{background-position:100% 0}to{background-position:-100% 0}}
+.msg{font-size:16px;line-height:1.55;color:#fff6ea;font-weight:600;opacity:0;animation:aparece 1.2s 2.6s forwards;text-shadow:0 1px 3px rgba(60,15,25,.6),0 0 14px rgba(60,15,25,.45)}
+@keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* papá saludando (video con fondo transparente; imagen en iPhone) */
+.papa{position:absolute;left:50%;translate:-50% 0;bottom:7%;height:28%;z-index:5;opacity:0;animation:sube 1s 3.4s cubic-bezier(.2,1.4,.4,1) forwards;filter:drop-shadow(0 8px 10px rgba(60,10,25,.25))}
+.papa video,.papa img{height:100%;width:auto;display:block}
+.papa img{transform-origin:50% 100%;animation:balanceo 2.4s ease-in-out infinite}
+@keyframes balanceo{50%{transform:rotate(-2.5deg) translateY(-3px)}}
+/* tío (destinatario) saludando a la derecha */
+.tio{position:relative;flex:0 1 26svh;min-height:110px;max-height:250px;margin:4px 0 10px;z-index:4;opacity:0;animation:retrato 1.2s .9s cubic-bezier(.2,1.3,.4,1) forwards;filter:drop-shadow(0 6px 14px rgba(40,10,20,.45))}
+@keyframes retrato{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.tio img{height:100%;width:auto;display:block;margin:0 auto}
+@keyframes hola{0%,100%{transform:rotate(0)}25%{transform:rotate(2.5deg) translateY(-4px)}50%{transform:rotate(-1deg)}75%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes sube{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+
+.firma{margin-top:10px;text-align:center}
+.firma .pre{font-size:14px;font-weight:600;color:#6e1a2a;text-shadow:0 0 8px rgba(255,236,210,.8);opacity:0;animation:aparece .8s 4.2s forwards}
+.firma .nom{font:52px/1.4 'Mrs Saint Delafield',cursive;color:#6e1a2a;filter:drop-shadow(0 0 6px rgba(255,236,210,.9));white-space:nowrap;display:inline-block;padding:6px 14px 0;margin-top:-10px;clip-path:inset(0 100% 0 0);animation:escribe 2.2s 4.8s steps(40) forwards}
+@keyframes escribe{to{clip-path:inset(0 0 0 0)}}
+
+.boton{position:absolute;left:50%;bottom:12px;translate:-50% 0;z-index:7;background:#7a1f2e;color:#fff4e2;border:0;border-radius:999px;padding:8px 18px;font:600 13px Lora,serif;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;animation:aparece .8s 7s forwards}
+
+/* portada: el toque inicia la música y la animación */
+.escena.cerrada *{animation-play-state:paused!important}
+.portada{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:rgba(50,12,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff4e2;cursor:pointer;transition:opacity .9s}
+.portada .p1{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ffd98a}
+.portada .p2{font:56px/1.35 'Great Vibes',cursive;padding:0 12px}
+.portada .p3{margin-top:18px;background:#fff4e2;color:#6e1a2a;border-radius:999px;padding:10px 22px;font:600 15px Lora,serif;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+.portada.fuera{opacity:0;pointer-events:none}
+.sonido{position:absolute;bottom:12px;right:14px;z-index:8;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,244,226,.9);color:#6e1a2a;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.credito{position:absolute;left:0;right:0;bottom:1px;z-index:7;font-size:8px;color:rgba(90,30,45,.55)}
+</style>
+</head>
+<body>
+<div class="escena cerrada" id="escena">
+  <div class="portada" id="portada">
+    <div class="p1">Una tarjeta para</div>
+    <div class="p2">Carlos Saúl</div>
+    <div class="p3">🎁 Toca para abrir</div>
+  </div>
+  <button class="sonido" id="sonido" aria-label="Silenciar música">🔊</button>
+  <audio id="musica" src="villancico.mp3" loop preload="auto"></audio>
+
+  <!-- Santa en su trineo (video de Gemini sin fondo) -->
+  <div class="santa"><video id="trineo" src="trineo.webm" autoplay muted loop playsinline aria-label="Santa en su trineo"></video></div>
+
+
+
+  <div class="arriba">
+    <div class="titulo">¡Feliz Navidad!</div>
+    <div class="tio" id="tio"><img src="tio-ovalo.webp" alt="Carlos Saúl"></div>
+    <div class="texto">
+      <div class="para">Para mi hermano</div>
+      <div class="nombre brilla">Carlos Saúl</div>
+      <div class="msg">Gracias por ser el mayor, el ejemplo y el que siempre nos reúne. Que esta Navidad te llene la casa de alegría.</div>
+      <div class="firma">
+        <div class="pre">Con cariño, tu hermano</div>
+        <div class="nom">Álvaro Díaz</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="papa" id="papa">
+    <video id="papaVideo" src="papa-saluda.webm" autoplay muted loop playsinline aria-label="Álvaro saludando"></video>
+  </div>
+
+
+
+  <button class="boton">Guardar mi tarjeta</button>
+  <div class="credito">Música: “Jingle Bells”, Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
+  <canvas id="nieve"></canvas>
+</div>
+
+<script>
+// abrir la tarjeta: arranca la música (con subida suave) y las animaciones
+const escenaEl=document.getElementById('escena'),portada=document.getElementById('portada'),musica=document.getElementById('musica'),sonido=document.getElementById('sonido');
+function abrir(conMusica){
+  portada.classList.add('fuera');escenaEl.classList.remove('cerrada');
+  document.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+  if(conMusica){musica.volume=0;musica.play().then(()=>{let v=0;const t=setInterval(()=>{v=Math.min(.6,v+.03);musica.volume=v;if(v>=.6)clearInterval(t)},120)}).catch(()=>{})}
+}
+portada.addEventListener('click',()=>abrir(true));
+sonido.addEventListener('click',()=>{musica.muted=!musica.muted;sonido.textContent=musica.muted?'🔇':'🔊'});
+if(location.hash)abrir(false);
+// #fin = saltar al final (para capturas)
+if(location.hash==="#santa")addEventListener("load",()=>setTimeout(()=>document.getAnimations().forEach(a=>{try{a.currentTime=a.animationName==="vuela"?4200:8500}catch(e){}}),300));
+if(location.hash==="#fin")addEventListener("load",()=>setTimeout(()=>document.getAnimations().forEach(a=>{try{a.currentTime=8500}catch(e){}}),300));
+// iPhone/Safari no muestra el video con fondo transparente: usar la imagen
+if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)||/iPhone|iPad/.test(navigator.userAgent)){
+  document.getElementById('papa').innerHTML='<img src="papa-saluda.webp" alt="Álvaro saludando">';
+  document.querySelector('.santa').innerHTML='<img src="trineo.webp" alt="Santa en su trineo">';
+}
+// estrellas
+const esc=document.getElementById('escena');
+for(let i=0;i<14;i++){const s=document.createElement('div');s.className='estrella';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*25+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.4+Math.random()*.6;esc.appendChild(s)}
+// nieve
+const cv=document.getElementById('nieve'),cx=cv.getContext('2d');let W,H,cop=[];
+function tam(){W=cv.width=esc.clientWidth*devicePixelRatio;H=cv.height=esc.clientHeight*devicePixelRatio}
+tam();addEventListener('resize',tam);
+for(let i=0;i<110;i++)cop.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.0006+Math.random()*.0012,o:Math.random()*6});
+(function anima(t){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+  for(const c of cop){c.y+=c.v;if(c.y>1.02){c.y=-.02;c.x=Math.random()}
+    const x=(c.x+Math.sin(t/1400+c.o)*.015)*W;cx.beginPath();cx.arc(x,c.y*H,c.r*devicePixelRatio,0,7);cx.fill()}
+  requestAnimationFrame(anima)})(0);
+</script>
+</body>
+</html>
